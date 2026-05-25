@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Culture - Incredible India</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --navy: #0C1B33;
+            --dark-blue: #1a2a4a;
+            --light-gray: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(12, 27, 51, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white) !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--saffron);
+        }
+        
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--saffron) !important;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(12,27,51,0.9), rgba(19,136,8,0.8)), url('https://images.unsplash.com/photo-1532372320571-6fe5262de77f?w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 80px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--saffron);
+        }
+        
+        /* Festival Cards */
+        .festival-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .festival-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .festival-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .festival-body {
+            padding: 1.5rem;
+        }
+        
+        .festival-tag {
+            display: inline-block;
+            background: var(--saffron);
+            color: var(--white);
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Language Table */
+        .lang-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .lang-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .lang-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .lang-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .lang-badge {
+            background: var(--saffron);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Attire Items */
+        .attire-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .attire-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .attire-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        /* Music Grid */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+        
+        .music-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .music-item:hover {
+            transform: translateY(-5px);
+            background: var(--saffron);
+            color: var(--white);
+        }
+        
+        .music-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0a1628;
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--saffron);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--saffron);
+            padding-left: 5px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--saffron);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 50px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary-custom {
+            background: var(--saffron);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary-custom:hover {
+            background: #e68a00;
+            transform: translateY(-3px);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="HomePage.html">Incredible <span>India</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="HomePage.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="CulturePage.html">Culture</a></li>
+                <li class="nav-item"><a class="nav-link" href="Landmark.html">Landmarks</a></li>
+                <li class="nav-item"><a class="nav-link" href="CuisinePage.html">Cuisine</a></li>
+                <li class="nav-item"><a class="nav-link" href="ContactUs.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-palette"></i> The Soul of India</h1>
+        <p>A tapestry of festivals, languages, art forms, and traditions that have evolved across millennia.</p>
+    </div>
+</section>
+
+<!-- Festivals Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-title">
+            <h2>Festivals of India</h2>
+            <p>India celebrates hundreds of festivals across religions, regions, and seasons</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3 fade-in">
+                <div class="festival-card">
+                    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400" alt="Diwali" class="festival-img">
+                    <div class="festival-body">
+                        <span class="festival-tag">October/November</span>
+                        <h4>Diwali</h4>
+                        <p>The Festival of Lights celebrates the triumph of light over darkness, good over evil.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 fade-in">
+                <div class="festival-card">
+                    <img src="https://images.unsplash.com/photo-1547307934-7e7f12d0053e?w=400" alt="Holi" class="festival-img">
+                    <div class="festival-body">
+                        <span class="festival-tag">March</span>
+                        <h4>Holi</h4>
+                        <p>The Festival of Colors marks the arrival of spring and celebrates love and joy.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 fade-in">
+                <div class="festival-card">
+                    <img src="https://images.unsplash.com/photo-1553729459-efe70ef19c1b?w=400" alt="Eid" class="festival-img">
+                    <div class="festival-body">
+                        <span class="festival-tag">Islamic Calendar</span>
+                        <h4>Eid ul-Fitr</h4>
+                        <p>A festival of harmony, marked by prayers, feasting, and charitable giving.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 fade-in">
+                <div class="festival-card">
+                    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=400" alt="Christmas" class="festival-img">
+                    <div class="festival-body">
+                        <span class="festival-tag">December</span>
+                        <h4>Christmas</h4>
+                        <p>Celebrated joyfully across India, marking the birth of Jesus Christ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Languages Section -->
+<section class="section-padding" style="background: var(--light-gray);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 fade-in">
+                <div class="section-title text-start">
+                    <h2 class="text-start">Languages of India</h2>
+                    <p class="text-start">Linguistic Diversity</p>
+                </div>
+                <p>India is a linguistic treasure with 22 officially recognized languages and over 1,600 dialects. Each language carries centuries of literature, poetry, and oral tradition.</p>
+                <p class="mt-3">Hindi and English serve as common links, but regional languages are the true heartbeats of their communities.</p>
+            </div>
+            <div class="col-lg-7 fade-in">
+                <table class="lang-table">
+                    <thead>
+                        <tr><th>Language</th><th>Primary Region</th><th>Script</th><th>Speakers</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Hindi</strong></td><td>North India</td><td>Devanagari</td><td><span class="lang-badge">528 million</span></td></tr>
+                        <tr><td><strong>Bengali</strong></td><td>West Bengal</td><td>Bengali</td><td><span class="lang-badge">97 million</span></td></tr>
+                        <tr><td><strong>Telugu</strong></td><td>Andhra Pradesh</td><td>Telugu</td><td><span class="lang-badge">82 million</span></td></tr>
+                        <tr><td><strong>Tamil</strong></td><td>Tamil Nadu</td><td>Tamil</td><td><span class="lang-badge">69 million</span></td></tr>
+                        <tr><td><strong>Gujarati</strong></td><td>Gujarat</td><td>Gujarati</td><td><span class="lang-badge">55 million</span></td></tr>
+                        <tr><td><strong>Marathi</strong></td><td>Maharashtra</td><td>Devanagari</td><td><span class="lang-badge">83 million</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Traditional Attire Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 fade-in">
+                <div class="section-title text-start">
+                    <h2 class="text-start">Traditional Attire</h2>
+                    <p class="text-start">Clothing That Tells a Story</p>
+                </div>
+                <p>India's diverse climate and culture are reflected in its rich variety of traditional garments.</p>
+                
+                <div class="attire-item">
+                    <div class="attire-icon"><i class="bi bi-stars"></i></div>
+                    <div>
+                        <h5>Saree</h5>
+                        <p class="mb-0 text-muted">An elegant unstitched drape worn across India in hundreds of regional styles.</p>
+                    </div>
+                </div>
+                
+                <div class="attire-item">
+                    <div class="attire-icon"><i class="bi bi-person-standing"></i></div>
+                    <div>
+                        <h5>Kurta-Pajama</h5>
+                        <p class="mb-0 text-muted">The quintessential comfortable attire for men, popular across North India.</p>
+                    </div>
+                </div>
+                
+                <div class="attire-item">
+                    <div class="attire-icon"><i class="bi bi-gem"></i></div>
+                    <div>
+                        <h5>Lehenga Choli</h5>
+                        <p class="mb-0 text-muted">A grand festive outfit for women, especially favored at weddings.</p>
+                    </div>
+                </div>
+                
+                <div class="attire-item">
+                    <div class="attire-icon"><i class="bi bi-circle"></i></div>
+                    <div>
+                        <h5>Dhoti</h5>
+                        <p class="mb-0 text-muted">Traditional men's lower garment in South and East India.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-in">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600" alt="Traditional Indian Attire" class="img-fluid rounded-4 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Classical Arts Section -->
+<section class="section-padding" style="background: var(--light-gray);">
+    <div class="container">
+        <div class="section-title">
+            <h2>Music & Dance</h2>
+            <p>India's classical arts are among the world's oldest living traditions</p>
+        </div>
+        
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 fade-in">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body">
+                        <h3 class="text-center mb-4">Classical Dance Forms</h3>
+                        <div class="row g-2">
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Bharatanatyam (Tamil Nadu)</div>
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Kathak (North India)</div>
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Odissi (Odisha)</div>
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Kuchipudi (Andhra)</div>
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Manipuri (Manipur)</div>
+                            <div class="col-6"><i class="bi bi-dot text-warning"></i> Mohiniyattam (Kerala)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 fade-in">
+                <div class="card border-0 shadow h-100">
+                    <div class="card-body">
+                        <h3 class="text-center mb-4">Traditional Instruments</h3>
+                        <div class="music-grid">
+                            <div class="music-item"><span class="music-icon">🎸</span><span>Sitar</span></div>
+                            <div class="music-item"><span class="music-icon">🥁</span><span>Tabla</span></div>
+                            <div class="music-item"><span class="music-icon">🎵</span><span>Veena</span></div>
+                            <div class="music-item"><span class="music-icon">🎺</span><span>Shehnai</span></div>
+                            <div class="music-item"><span class="music-icon">🎶</span><span>Sarod</span></div>
+                            <div class="music-item"><span class="music-icon">🎤</span><span>Harmonium</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center fade-in">
+            <img src="https://images.unsplash.com/photo-1532372320571-6fe5262de77f?w=800" alt="Classical Dance" class="img-fluid rounded-4 shadow">
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center bg-gradient p-5 rounded-4" style="background: linear-gradient(135deg, var(--saffron), var(--green));">
+            <h2 class="text-white mb-3">Experience India's Rich Cultural Heritage</h2>
+            <p class="text-white mb-4">Discover festivals, traditional attire, languages, and art forms that have shaped civilization for millennia.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="Landmark.html" class="btn btn-light btn-lg">Explore Landmarks <i class="bi bi-arrow-right"></i></a>
+                <a href="ContactUs.html" class="btn btn-outline-light btn-lg">Register Now <i class="bi bi-person-plus"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-white mb-3">Incredible <span style="color: var(--saffron);">India</span></h3>
+                <p class="text-white-50">Celebrating 5,000 years of civilization, culture and diversity.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5>Explore</h5>
+                <ul class="footer-links">
+                    <li><a href="HomePage.html">Home</a></li>
+                    <li><a href="CulturePage.html">Culture</a></li>
+                    <li><a href="Landmark.html">Landmarks</a></li>
+                    <li><a href="CuisinePage.html">Cuisine</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li><i class="bi bi-envelope me-2"></i> info@incredibleindia.com</li>
+                    <li><i class="bi bi-geo-alt me-2"></i> New Delhi, India</li>
+                    <li><i class="bi bi-telephone me-2"></i> +91 1234567890</li>
+                </ul>
+            </div>
+            <div class="col-lg-3 mb-4">
+                <h5>Newsletter</h5>
+                <p class="text-white-50">Subscribe for updates</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Your email">
+                    <button class="btn btn-warning" type="button">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Incredible India Project. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    
+    // Fade-in animation
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
